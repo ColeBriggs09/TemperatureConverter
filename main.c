@@ -12,25 +12,25 @@ int main()
     printf("\nEnter the operation: ");
     scanf("%d", &operation);
 
-    if(operation == 1)
+    switch(operation)
     {
-        printf("\nEnter Fahrenheit: ");
-        scanf("%f", &fahrenheit);
+        case 1:
+            printf("\nEnter Fahrenheit: ");
+            scanf("%f", &fahrenheit);
 
-        celsius = (fahrenheit - 32) / 1.8f;
-        printf("%.2f Fahrenheit is %.2f Celsius.\n", fahrenheit, celsius);
-    }
-    else if(operation == 2)
-    {
-        printf("\nEnter Celsius: ");
-        scanf("%f", &celsius);
+            celsius = (fahrenheit - 32) / 1.8f;
+            printf("%.2f Fahrenheit is %.2f Celsius.\n", fahrenheit, celsius);
+            break;
+        case 2:
+            printf("\nEnter Celsius: ");
+            scanf("%f", &celsius);
 
-        fahrenheit = (celsius * 1.8f) + 32;
-        printf("%.2f Celsius is %.2f Fahrenheit.\n", celsius, fahrenheit);
-    }
-    else
-    {
-        printf("You chose the wrong operation!");
+            fahrenheit = (celsius * 1.8f) + 32;
+            printf("%.2f Celsius is %.2f Fahrenheit.\n", celsius, fahrenheit);
+            break;
+        default:
+            printf("You chose the wrong operation!");
+            break;
     }
     
     while(getchar() != '\n');
